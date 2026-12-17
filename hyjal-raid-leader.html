@@ -40,6 +40,7 @@ main{max-width:1500px;margin:0 auto;padding:14px}
 .dang{border-color:#5a2420}.dang h3{color:var(--warn)}
 .disp h3{color:var(--ok)}
 .burst h3{color:var(--gold)}
+.nerf{color:var(--ok);font-size:14px;font-weight:600;margin:-4px 0 10px}
 .note{background:#2a1f05;border:1px solid var(--gold);color:var(--gold);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-weight:600}
 .fig{background:#140e0b;border:1px solid var(--line);border-radius:12px;padding:8px}
 .fig svg{width:100%;height:auto;display:block}
@@ -81,36 +82,36 @@ const Pool=(x,y,r,c='#7d3cff',o=.35)=>`<circle cx="${x}" cy="${y}" r="${r}" fill
 const You=()=>'';
 
 const bosses=[
-{n:'Bandalar',sub:'Summit Guardian · Rootspire platform · ~3–9 min · no phases',
- asg:['MT on boss, facing AWAY from the raid','OT picks up each Treant wave and drags it onto the boss for cleave','1 healer on Entangling Roots dispels (priority: rooted + marked players)','Melee: accept Thorns damage (146/hit) — healers keep them topped'],
+{n:'Bandalar',nerf:'melee −30%, Thorns −40%, Heaven\'s Wrath −25%, Wild Slash −25%, Treants melee −20%',sub:'Summit Guardian · Rootspire platform · ~3–9 min · no phases',
+ asg:['MT on boss, facing AWAY from the raid','OT picks up each Treant wave and drags it onto the boss for cleave','1 healer on Entangling Roots dispels (priority: rooted + marked players)','Melee: accept Thorns damage (now −40%) — healers keep them topped'],
  calls:['Pull: <q>Stack behind the boss, nobody in front</q>','Treants spawn: <q>OT grab Treants, cleave them on the boss</q>','Heaven\'s Wrath: <q>Marked — run to the edge, come back after the blast</q>','Rooted + marked: <q>Dispel [name] NOW</q>'],
- dang:['Wild Slash: 15-yd frontal ~every 20 s — anyone in front takes it','Heaven\'s Wrath: 3 marked, ~5 s later 2,980 Nature to all within 10 yd — NOT dispellable','Treants left alive stack up with the next Force of Nature'],
+ dang:['Wild Slash: 15-yd frontal ~every 20 s — anyone in front takes it','Heaven\'s Wrath: 3 marked, ~5 s later ~2,235 Nature to all within 10 yd — NOT dispellable','Treants left alive stack up with the next Force of Nature'],
  disp:['Entangling Roots (Magic, 9 s root) → priority on anyone who also has Heaven\'s Wrath'],
  tgt:'Treants (every wave) → Bandalar',
  burst:'No special window — save potions for a long fight (up to ~9 min).',
  fig:()=>S(340,240,Ring(170,120,105,'platform edge')+Cone(170,95,-90,70,30,'WILD SLASH')+B(170,105,'Bandalar')+Tk(170,78)+Me([[150,138],[190,138]])+Rg([[140,155],[200,155],[170,162]])+Hl([[125,165],[215,165]])+Ad(78,70,'Treant')+Ar(88,76,148,98)+Ad(270,80,'Treant')+Ar(260,86,192,100)+D(260,190,C.rng)+Tx(260,180,'MARKED',C.bad,10)+Ar(200,165,252,188,1))},
 
-{n:'Ancient of Decay',sub:'No phases · breaths, disease, fungus, move',
+{n:'Ancient of Decay',nerf:'health −35%, melee −30%, Mycosis −40%, half as many mushrooms, Spore Explosion −60%',sub:'No phases · breaths, disease, fungus, move',
  asg:['MT + OT (breath debuff −25% healing): plan a tank swap if the MT stacks it','Mark a "clean edge" cure zone before the pull','Name who cures Mycosis (Cure/Abolish Disease classes)','Pick a relocation direction for Putrefaction'],
  calls:['Pull: <q>Everyone behind the boss</q>','Mycosis: <q>[name] walk to the edge, cure on arrival — don\'t cure in the raid</q>','Spore cast: <q>Fungus casting — walk away</q>','Putrefaction: <q>Whole raid move [direction] NOW</q>','Last third: <q>Room\'s small — cooldowns and pots</q>'],
  dang:['Rotting Breath: 15-yd frontal, −25% healing 30 s','Spore Explosion: 5 s cast from floor fungus','Curing Mycosis inside the raid spawns fungus under everyone','Room shrinks over time'],
- disp:['Mycosis (Disease, 412/s) → cure ONLY at the edge','Never cure a melee standing next to the boss'],
+ disp:['Mycosis (Disease, ~247/s) → cure ONLY at the edge','Never cure a melee standing next to the boss'],
  tgt:'Boss only',
  burst:'Last third of the fight (smallest room).',
  fig:()=>S(340,240,Cone(120,120,180,90,30,'BREATH')+B(120,120,'Ancient')+Tk(98,120)+Tk(110,148,'OT')+Me([[146,108],[146,132]])+Rg([[185,95],[195,125],[185,155]])+Hl([[215,110],[215,140]])+Pool(260,60,18,'#6e9b2f',.5)+Tx(260,64,'fungus',C.ok,9)+`<rect x="290" y="20" width="40" height="200" fill="#6ee7a8" opacity=".08"/>`+Tx(310,125,'CURE',C.ok,10)+Tx(310,138,'ZONE',C.ok,10)+D(250,180,C.mel)+Ar(258,180,300,180)+Tx(250,205,'Mycosis → walk out, then cure',C.ok,10))},
 
-{n:'Time-Lost Battalion',sub:'3 commanders: Vaelorian → Basaltus → Astraea → all three · ~5 min',
+{n:'Time-Lost Battalion',nerf:'all three commanders health −40%, melee −20%, Aegis absorb −40%, Boulder Toss −60%, Fel Kindling 5 targets (was 6)',sub:'3 commanders: Vaelorian → Basaltus → Astraea → all three · ~5 min',
  note:'Our hardest kill so far — we cleared it, then ran out of time. Brief this one before the pull.',
  asg:['MT on the active commander, OT on Basaltus (facing away from raid)','Healers: assign Fel Kindling + Arcane Bloom dispels','Mage/Druid on Curse of the Mountain','Skull order for the final phase (decide before the pull)'],
  calls:['Pull: <q>Spread 10 yards, the whole fight</q>','Boulder Toss cast: <q>Nobody in front of Basaltus</q>','Arcane Bloom: <q>[name] run out NOW</q>','Aegis: <q>Shield up — everything into the shield</q>','Final phase: <q>Skull only, swap on my call</q>'],
- dang:['Basaltus Boulder Toss (2 s cast) can ONE-SHOT','Arcane Bloom: knock-up burst after 5 s on players near the target','Chaos Brand fel fire / Fel Kindling burn nearby players','Aegis orbs chase players; Avalanche Wave is unavoidable — healers ready'],
+ dang:['Basaltus Boulder Toss (2 s cast): −60% after nerf, still hurts','Arcane Bloom: knock-up burst after 5 s on players near the target','Chaos Brand fel fire / Fel Kindling burn nearby players','Aegis orbs chase players; Avalanche Wave is unavoidable — healers ready'],
  disp:['Fel Kindling (Magic) → dispel','Arcane Bloom (Magic) → dispel only once the player is clear of the raid','Curse of the Mountain → Mage/Druid'],
- tgt:'Active commander → Aegis shield (100k absorb) when up → one commander at a time at the end',
+ tgt:'Active commander → Aegis shield (~60k absorb) when up → one commander at a time at the end',
  burst:'Prismatic Aegis shield break and the final three-commander phase.',
  phases:[['P1 Vaelorian → 45%','#a77bff'],['P2 Basaltus → 40%','#ffcf5a'],['P3 Astraea + Aegis','#5bb8ff'],['All three <50%','#ff6b5b']],
  fig:()=>S(340,240,B(80,110,'Basaltus')+Cone(80,110,-90,80,28,'BOULDER')+Tk(80,138,'OT')+B(230,70,'Vaelorian',13)+Tk(230,98)+[[180,150],[215,170],[250,150],[285,175],[200,205],[240,210],[160,190],[280,210]].map((p,i)=>i<5?D(p[0],p[1],C.rng):D(p[0],p[1],C.heal)).join('')+Ring(215,170,18,'10 yd',C.ln)+Pool(300,105,12,'#3fd16a',.45)+Tx(300,85,'fel fire',C.ok,9)+Tx(80,225,'never stand in his front',C.bad,10))},
 
-{n:'Sylvestris Dusksong',sub:'Shares one HP pool with the Stormwraith · ~4–4.5 min',
+{n:'Sylvestris Dusksong',nerf:'both health −30%, Ricochet −40%, Shoot −40%, Storm Leap −30%',sub:'Shares one HP pool with the Stormwraith · ~4–4.5 min',
  asg:['MT on Sylvestris (Charged Shot 7,810 every 4 s cast — tank healers ready)','OT on the Stormwraith when it lands (75%)','Healers: who removes Stormwraith debuffs','DoT classes: DoT both targets (shared HP)'],
  calls:['Pull: <q>Spread for Ricochet</q>','Rain of Arrows: <q>Move out of the arrows</q>','Elune\'s Grace: <q>Swap to the bird — Sylvestris is immune</q>','~50% mounted: <q>One target now — everything in</q>'],
  dang:['Ricochet bounces up to 20 players — stacked raid = huge damage','Rain of Arrows 1,874/s on a location','Mounted phase: lightning arcs into the raid'],
@@ -120,17 +121,17 @@ const bosses=[
  phases:[['Sylvestris alone 100→75%','#a77bff'],['Bird lands 75→50%','#5bb8ff'],['Mounted <50%','#ff6b5b']],
  fig:()=>S(340,240,B(110,90,'Sylvestris')+Tk(110,62)+B(240,90,'Stormwraith',14)+Tk(240,62,'OT')+`<line x1="126" y1="90" x2="224" y2="90" stroke="${C.mel}" stroke-dasharray="4 4"/>`+Tx(175,84,'shared HP','#ffcf5a',10)+[[60,170],[110,190],[160,165],[210,195],[260,170],[300,200],[85,215],[235,220]].map((p,i)=>D(p[0],p[1],i%3==2?C.heal:C.rng)).join('')+Pool(290,140,20,'#ff6b5b',.25)+Tx(290,144,'arrows',C.bad,9)+Tx(170,235,'spread — Ricochet jumps player to player',C.mute||'#b8a99c',10))},
 
-{n:'Old Gloomlurker',sub:'In the lake (Undergrove) · ~3 min · do NOT leave the water',
+{n:'Old Gloomlurker',nerf:'melee −30%, Wail −25%, Mournful Blow −40%, Horrors health −30%',sub:'In the lake (Undergrove) · ~3 min · do NOT leave the water',
  note:'MT keeps his back against a TREE so Mournful Blow doesn\'t send him flying.',
  asg:['MT on boss, back to the tree','OT holds the Foglurker far away — nobody else touches it','2–3 DPS on Horror duty the moment they spawn','Ranged/healers at 30–35 yd from the boss'],
  calls:['Pull: <q>Ranged 30 yards out, stay in the water</q>','Horror spawns: <q>HORROR — everyone switch</q>','Mournful Blow: <q>Stop DPS — OT taunt</q> … <q>OK, go</q>','Mist: <q>Close up to 30–35, not further</q>'],
  dang:['Gruesome Wail hits everyone within 30 yd','Leaving the water resets the encounter','Mournful Blow (~40 s): MT knocked back, threat wiped','Renewing Fog heals boss + adds standing together — keep them apart'],
  disp:['None listed'],
- tgt:'Mist-Forgotten Horror (~56k HP) → Gloomlurker · NEVER the Foglurker',
+ tgt:'Mist-Forgotten Horror (~39k HP) → Gloomlurker · NEVER the Foglurker',
  burst:'Every Horror spawn.',
  fig:()=>S(340,240,`<rect x="5" y="5" width="330" height="230" rx="18" fill="#123047" opacity=".55"/>`+Tx(18,22,'LAKE',C.tank,10,'start')+`<circle cx="70" cy="110" r="22" fill="#2f6b3a"/><rect x="66" y="125" width="8" height="18" fill="#6b4a2b"/>`+Tx(70,82,'TREE',C.ok,10)+Tk(100,110)+B(140,110,'Gloomlurker',14)+Me([[162,100],[162,120]])+Ring(140,110,80,'30 yd — Wail',C.bad)+Rg([[235,70],[240,110],[235,150]])+Hl([[225,190],[255,40]])+Ad(150,210,'Horror')+Ar(232,118,160,200,1)+Ad(300,215,'Foglurker')+Tk(285,215,'OT')+Tx(300,195,'ignore','#b8a99c',9))},
 
-{n:'Gharalis the Abyssal',sub:'4 phases · bring pearls to 4 pedestals first · ~3 min',
+{n:'Gharalis the Abyssal',nerf:'melee −30%, Boiling Scream −30%, Miasma ticks every 2 s (was 1.5), Vicious Bite −40/−50%, Kathris −25%',sub:'4 phases · bring pearls to 4 pedestals first · ~3 min',
  asg:['Before the pull: 4 players carry pearls to the 4 pedestals','MT circles the boss to spread acid pools','2 dispellers (Priest/Shaman) on Abyssal Shield — spam until it drops','Lust/cooldowns in P2, potions in P3'],
  calls:['Pull: <q>Spread, move with the tank</q>','Shield: <q>SHIELD UP — dispel it</q>','Miasma: <q>Green — jump in the water</q>','P2: <q>Ghost — swap and burn, cooldowns now</q>','P3: <q>Pots now, boss takes +20%</q>'],
  dang:['Rotting Spit acid pools stay and pile up — tank must keep moving','Boiling Scream: raid damage + non-dispellable DoT','Shield not dispelled = boss immune'],
@@ -140,16 +141,16 @@ const bosses=[
  phases:[['P1 husk 600k → 0','#a77bff'],['P2 ghost ~30s · CDs','#5bb8ff'],['P3 husk +20% · POTS','#ffcf5a'],['P4 ghost → 40%','#5bb8ff']],
  fig:()=>S(340,240,`<rect x="250" y="10" width="85" height="220" fill="#1f5c86" opacity=".5"/>`+Tx(292,30,'WATER',C.tank,10)+Tx(292,44,'(Miasma)',C.tank,9)+`<rect x="15" y="15" width="230" height="210" rx="14" fill="none" stroke="${C.ln}"/>`+Pool(70,60,14)+Pool(95,175,16)+Pool(55,140,10)+Tx(70,64,'acid','#d7b8ff',9)+B(140,100,'Gharalis')+Tk(140,72)+`<path d="M110 70 A45 45 0 0 1 170 70" fill="none" stroke="${C.tank}" stroke-dasharray="3 3" marker-end="url(#ar)"/>`+Tx(140,52,'tank circles',C.tank,9)+Rg([[160,175],[200,160],[205,200]])+Hl([[130,205],[225,125]])+D(215,110,C.rng)+Ar(222,110,262,110)+Tx(205,95,'green',C.ok,9))},
 
-{n:'Kathris the Haunted',sub:'Starts at ~40% · damage race · ~3 min',
+{n:'Kathris the Haunted',nerf:'health −20%, Shriek +5 s recast, Haunt +15 s, Tortured Mind −30% & 5 targets, souls health −80%',sub:'Starts at ~40% · damage race · ~3 min',
  asg:['MT + OT on Kathris (top ring), raid loosely behind','Kickers on Shriek — Priest Silence as backup','Fear Ward on the MT (Priest)','Remove Curse classes on Tortured Mind','AoE classes ready for each soul wave'],
  calls:['Pull: <q>Cooldowns now — it\'s a race</q>','Soul Tether: <q>Souls — swap and AoE</q>','Soul Rip: <q>Marked — run out together, same side, spread</q>','Shriek: <q>Silence incoming</q>'],
- dang:['Each soul that reaches her = Malady stack on the WHOLE raid (625/s, up to 10)','Waves grow: ~5 → 8 → 11–12 souls','Shriek every 10–15 s silences 6 s','Aura of Fear: 50 yd, 3 s'],
+ dang:['Each soul that reaches her = Malady stack on the WHOLE raid (625/s, up to 10)','Waves grow: ~5 → 8 → 11–12 souls','Shriek every ~15–20 s silences 6 s','Aura of Fear: 50 yd, 3 s'],
  disp:['Tortured Mind (Curse, after Shriek) → Mage/Druid'],
  tgt:'Souls during Soul Tether → Kathris',
  burst:'At the pull; AoE on every soul wave.',
  fig:()=>S(340,240,Ring(170,70,55,'top ring',C.ln)+B(170,70,'Kathris')+Tk(170,42)+Tk(140,48,'OT')+Me([[155,98],[185,98]])+Rg([[140,140],[170,150],[200,140]])+Hl([[120,165],[220,165]])+[[60,200],[80,215],[100,205]].map(p=>D(p[0],p[1],C.rng)).join('')+Ar(130,160,90,195,1)+Tx(80,235,'Soul Rip → out together',C.bad,10)+[[260,210],[285,195],[300,220]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#c9c3ff" opacity=".7"/>`).join('')+Ar(270,190,195,90,1)+Tx(285,180,'souls → AoE',C.add,10))},
 
-{n:'Anara Chillwind',sub:'Lunar (Arcane) → Umbral (Shadow) · ~2.5 min · round platform',
+{n:'Anara Chillwind',nerf:'health −10%, Lunar Mark 3 targets (was 6), Expulsions 10 yd (was 20), Starfall −30%, Singularity ticks 1 s (was 0.5)',sub:'Lunar (Arcane) → Umbral (Shadow) · ~2.5 min · round platform',
  asg:['MT on Anara near the centre','Ranged on the OUTER ring, 3 yd apart','Healers decide who calls mark dispels (only at the edge)','Agree: rotate COUNTER-CLOCKWISE'],
  calls:['Pull: <q>Outer ring, rotate counter-clockwise together</q>','Starfall: <q>Everyone step left</q>','~55% Cascade: <q>She\'s going centre — knockback, watch the voids</q>','Umbral: <q>Cooldowns now</q>','Singularity cast: <q>RUN</q>'],
  dang:['Umbral Voids pull in & slow 15% — never walk back through them','Lunar Cascade knockback can throw players into a void','SINGULARITY late Umbral — anyone caught dies','Lunar/Umbral Fire on the tank — never dispel inside the raid'],
@@ -159,7 +160,7 @@ const bosses=[
  phases:[['Lunar 100→55%','#5bb8ff'],['Cascade','#ffcf5a'],['Umbral → kill before Singularity','#a77bff']],
  fig:()=>S(340,240,Ring(170,120,105,'platform edge',C.ln,'0')+Ring(170,120,40,'',C.ln)+B(170,120,'Anara',13)+Tk(170,85)+`<path d="M260 70 A105 105 0 0 0 80 70" fill="none" stroke="${C.mel}" stroke-width="2" marker-end="url(#ar)"/>`+Tx(170,10,'rotate counter-clockwise ⟲',C.mel,10)+[[100,160],[120,185],[150,198],[185,198],[220,185],[240,160]].map(p=>D(p[0],p[1],C.rng)).join('')+Hl([[90,120],[250,120]])+Pool(255,180,14,'#7d3cff',.45)+Tx(255,184,'void',C.tx,9)+Pool(85,175,10,'#5bb8ff',.35)+D(280,120,C.rng)+Tx(290,105,'marked→edge',C.ok,9))},
 
-{n:'Elder Minderel',sub:'P1 heal Ala\'ro + adds · P2 the Elder · ~5 min',
+{n:'Elder Minderel',nerf:'Ala\'ro & Elder health −20%, Cyclones +20 s recast, Moonfire −20/−35%, Wither & Bloom 4 targets, Claw druids health −40%',sub:'P1 heal Ala\'ro + adds · P2 the Elder · ~5 min',
  asg:['P1: healers heal Ala\'ro','P1: 2 tanks on the Huntresses, kept apart','Kill team on Druids of the Claw first','Disease cleansers on Wither','Fight stays on the snow, away from water'],
  calls:['P1: <q>Nobody touch Minderel — Claw druids first</q>','Then: <q>One Huntress at a time</q>','P2: <q>Watch his facing — out of the Cyclone line</q>','Crystallize: <q>Frozen — burst now</q>'],
  dang:['Hitting Minderel in P1 = Thorns Aura (−99% damage)','Cyclone: thrown + 6 s stun + −75% healing','Moonfire spreads across the raid','Adds near water reset'],
@@ -169,7 +170,7 @@ const bosses=[
  phases:[['P1 heal Ala\'ro · kill adds (~2 min)','#6ee7a8'],['P2 Minderel · Crystallize = burst','#a77bff']],
  fig:()=>S(340,240,`<rect x="5" y="5" width="330" height="230" rx="18" fill="#1f5c86" opacity=".4"/><rect x="35" y="30" width="270" height="180" rx="40" fill="#dfe8f2" opacity=".12"/>`+Tx(170,24,'water edge — stay off',C.tank,10)+B(170,95,'Minderel')+`<path d="M170 95 L310 95" stroke="${C.bad}" stroke-width="18" opacity=".2"/>`+Tx(265,90,'CYCLONE line',C.bad,9)+Tk(150,95)+Ad(80,70,'Huntress')+Tk(65,70,'T')+Ad(80,160,'Huntress')+Tk(65,160,'T')+Ad(240,170,'Claw!')+Rg([[150,165],[190,175],[130,190]])+Hl([[200,140]]))},
 
-{n:'Tracker Stillwind',sub:'Open plateau · last 20% = damage check',
+{n:'Tracker Stillwind',nerf:'health −30%, melee −15%, Multi-Shot −30%, no more Thrash or Biting Chill',sub:'Open plateau · last 20% = damage check',
  asg:['MT in the middle of the plateau','Whole raid stacks CLOSE to him','Someone watches for traps and calls them out'],
  calls:['Pull: <q>Stack close, middle</q>','“The winds call to me!”: <q>STOP casting — middle, push into the wind</q>','Multi-Shot: <q>Side-step</q>','20%: <q>Everything — cooldowns and pots</q>'],
  dang:['Pushed off the plateau or out the entrance = DEAD','Multi-Shot: 4 s channel cone at a random player','Freezing Arrow traps arm after 3 s and stay all fight (6 s freeze + ice)'],
@@ -179,17 +180,17 @@ const bosses=[
  phases:[['100% → 20% · avoid traps','#a77bff'],['20% DPS check · POTS','#ff6b5b']],
  fig:()=>S(340,240,`<rect x="15" y="15" width="310" height="210" rx="30" fill="none" stroke="${C.bad}" stroke-width="2" stroke-dasharray="6 4"/>`+Tx(170,12,'edge = death',C.bad,10)+`<rect x="150" y="218" width="40" height="14" fill="${C.bad}" opacity=".5"/>`+Tx(170,212,'entrance',C.bad,9)+B(170,115,'Tracker')+Tk(170,88)+Cone(170,115,30,110,22,'MULTI-SHOT')+[[150,140],[190,140],[140,120],[200,125],[170,148],[160,95]].map((p,i)=>D(p[0],p[1],i<4?C.rng:C.heal)).join('')+[[70,60],[90,180],[260,60],[280,170],[60,130]].map(p=>`<path d="M${p[0]-7} ${p[1]}l7-7 7 7-7 7z" fill="#9fe7ff"/>`).join('')+Tx(70,45,'traps',C.tank,9))},
 
-{n:'Council of Thorns',sub:'4 druids · ONE shared HP pool (~2.5M) · ~4–5 min',
+{n:'Council of Thorns',nerf:'health −15%, Treants health −50%, Hurricane −40% damage, +15 s recast, slow halved',sub:'4 druids · ONE shared HP pool (~2.5M) · ~4–5 min',
  asg:['4 tanks/off-tanks, one per druid, kept 20+ yd apart','Kickers on the healing druid\'s Tranquility (Priest Silence as backup)','Mark skull; move skull off any Barkskin druid','Curse/Poison removers ready','Someone picks up the Treant groups'],
  calls:['Pull: <q>DoTs on all four, burn skull</q>','Barkskin: <q>Swap — skull moves to [druid]</q>','Tranquility: <q>KICK</q>','Hurricane: <q>Out of the storm</q>'],
- dang:['Hurricane (Sendariel, 40 yd): 30 s storm, 50% slow','Near Starsong: −75% Arcane/Nature res; near Sendariel: −15% healing','Treant groups from minute 1','Uninterrupted Tranquility'],
+ dang:['Hurricane (Sendariel, 40 yd): 30 s storm, 25% slow','Near Starsong: −75% Arcane/Nature res; near Sendariel: −15% healing','Treant groups from minute 1','Uninterrupted Tranquility'],
  disp:['Enfeeble (Curse) → Mage/Druid','Bloom (Poison) → Druid/Shaman'],
  tgt:'Skull druid (not under Barkskin) · DoTs on all 4 · cleave Treants',
  burst:'Any time — shared pool.',
  fig:()=>S(340,240,B(60,60,'Sendariel',13)+Tk(60,35,'T')+Pool(60,60,40,'#6ee7a8',.12)+Tx(60,120,'Hurricane zone',C.ok,9)+Hl([[110,90]])+Tx(170,226,'ramp → entrance','#b8a99c',10)+B(170,165,'Druid',12)+B(250,120,'Druid',12)+B(300,190,'Druid',12)+Tk(170,140,'T')+Tk(250,95,'T')+Tk(300,165,'T')+`<line x1="182" y1="160" x2="238" y2="125" stroke="${C.mel}" stroke-dasharray="3 3"/>`+Tx(222,155,'20+ yd',C.mel,9)+Tx(170,195,'☠ skull',C.tx,10)+Rg([[120,190],[200,60],[230,40]])+Ad(110,215,'Treant'))},
 
-{n:'Nythus the Dreambound',sub:'Phase 1 ↔ Unstable Dream · long fight',
- asg:['MT + OT side by side, boss facing away','Split the raid into groups of 2–3 with WIDE gaps (assign groups before the pull)','Bramble team: 2–3 DPS kill Crushing Brambles on spawn','Stunners ready — stuns reset the bramble cast'],
+{n:'Nythus the Dreambound',nerf:'health −20%, melee −25%, Emerald Lightning −40%, Brambles health −30% but can NO LONGER be stunned',sub:'Phase 1 ↔ Unstable Dream · long fight',
+ asg:['MT + OT side by side, boss facing away','Split the raid into groups of 2–3 with WIDE gaps (assign groups before the pull)','Bramble team: 2–3 DPS kill Crushing Brambles on spawn','Brambles can NO LONGER be stunned — kill them on spawn'],
  calls:['Pull: <q>Groups of 2–3, wide gaps</q>','Bramble: <q>Bramble on [name] — kill it</q>','Unstable Dream: <q>Healers, big damage — DPS spam</q>','Stun: <q>Boss stunned, double damage — EVERYTHING</q>'],
  dang:['Emerald Lightning chains between players standing close','Breath of Decay: frontal on the tank','Trapped player dies when the Bramble cast ends'],
  disp:['None listed'],
@@ -198,7 +199,7 @@ const bosses=[
  phases:[['P1 lightning + brambles','#a77bff'],['Unstable Dream','#5bb8ff'],['STUN ×2 dmg','#ff6b5b'],['back to P1','#a77bff']],
  fig:()=>S(340,240,B(50,120,'Nythus')+Cone(50,120,180,45,35,'')+Tk(75,110)+Tk(75,135,'OT')+[[150,50],[165,62]].map(p=>D(p[0],p[1],C.rng)).join('')+[[260,45],[275,58]].map(p=>D(p[0],p[1],C.heal)).join('')+[[160,180],[175,195]].map(p=>D(p[0],p[1],C.mel)).join('')+[[270,180],[285,192],[262,198]].map(p=>D(p[0],p[1],C.rng)).join('')+[[220,120],[235,130]].map(p=>D(p[0],p[1],C.heal)).join('')+Ad(130,120,'Bramble')+Ar(165,75,135,110,1)+Tx(240,230,'groups of 2–3, wide gaps','#b8a99c',10))},
 
-{n:'The Wild King',sub:'END BOSS · animal forms → Wild Form at ~45% · ~8 min',
+{n:'The Wild King',nerf:'health −60%, melee −30%, Dreamfall −60%, Spirit Detonate −50%, Tombs & Spirits health −30/−25%',sub:'END BOSS · animal forms → Wild Form at ~45% · ~8 min',
  asg:['MT on boss; in Wild Form he\'s tanked away from the raid','AoE / cleave team on Silken Tombs','Spirit killers: who kills Wild Spirits before they reach their target','Poison removers for Wild Form','Healers: plan mana for an ~8 min fight (mana pots from mid-fight)'],
  calls:['Pull: <q>Stack loosely near the boss</q>','Tomb: <q>Tomb on [name] — break it</q>','Spirit: <q>Spirit on [name] — kill it, [name] run</q>','Lizard / Raven: <q>Spread</q>','~45%: <q>Wild Form — cooldowns, out of green pools</q>'],
  dang:['Wild Spirit explodes 20 yd when it reaches its target','Raven fears 4–5 players — feared players can run into spirits','Dreamfall: 3 s cast → raid DoT every 2 s','Assimilation pools heal the boss','Wild Form is a race vs healer mana'],
@@ -217,6 +218,7 @@ const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 function show(i){
  cur=(i+bosses.length)%bosses.length;const b=bosses[cur];
  view.innerHTML=`<div class="hd"><span class="n">${cur+1}</span><h2>${b.n}</h2><span class="meta">${b.sub}</span></div>
+ ${b.nerf?`<div class="nerf">✔ Dec 16 nerfs: ${b.nerf}</div>`:''}
  ${b.note?`<div class="note">⚠ ${b.note}</div>`:''}
  <div class="grid"><div>
   <div class="box asg"><h3>ASSIGN BEFORE THE PULL</h3>${li(b.asg)}</div>

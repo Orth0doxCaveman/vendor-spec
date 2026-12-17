@@ -40,6 +40,7 @@ main{max-width:1500px;margin:0 auto;padding:14px}
 .dang{border-color:#5a2420}.dang h3{color:var(--warn)}
 .disp h3{color:var(--ok)}
 .burst h3{color:var(--gold)}
+.nerf{color:var(--ok);font-size:14px;font-weight:600;margin:-4px 0 10px}
 .note{background:#2a1f05;border:1px solid var(--gold);color:var(--gold);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-weight:600}
 .fig{background:#140e0b;border:1px solid var(--line);border-radius:12px;padding:8px}
 .fig svg{width:100%;height:auto;display:block}
@@ -81,57 +82,57 @@ const Pool=(x,y,r,c='#7d3cff',o=.35)=>`<circle cx="${x}" cy="${y}" r="${r}" fill
 const You=()=>'';
 
 const bosses=[
-{n:'Chillhowl',sub:'First boss from Winterspring · ~3–5 min · one phase · 2 tanks, 2 healers, 6 DPS',
+{n:'Chillhowl',nerf:'health −14%, melee −10%, Stalagmite −10%, Blizzard −20%',sub:'First boss from Winterspring · ~3–5 min · one phase · 2 tanks, 2 healers, 6 DPS',
  asg:['2 tanks: swap on Bitter Cold stacks (~10), Shield Wall / Last Stand saved for high stacks','Tank him against a WALL at the room edge so frozen patches don\'t fill the middle','Healers: spot-heal each Rime Slam, top the raid before Stalagmites','Everyone 5+ yd apart the whole fight'],
  calls:['Pull: <q>Spread 5 yards</q>','Snowlder Toss: <q>[name] side-step</q> (he turns to face the target first)','Blizzard / Frigid Squall: <q>Run AWAY — 20 yards out when the pull ends</q>','After Furious Smash: <q>Tank, drag him off the frozen patch</q>','~10 stacks: <q>Tank swap</q>'],
- dang:['Furious Smash after the 10 s Squall pull: massive damage within 20 yd + frozen patch (1,250 every 2 s)','Snowlder Toss: 2,968 Frost + knockback within 5 yd','Stalagmite Upheaval: 2 random players, 1,562 to anyone within 5 yd — unavoidable','Bitter Cold: +2% Rime Slam damage per stack, never falls off'],
+ dang:['Furious Smash after the 10 s Squall pull: massive damage within 20 yd + frozen patch (1,250 every 2 s)','Snowlder Toss: 2,968 Frost + knockback within 5 yd','Stalagmite Upheaval: 2 random players, ~1,406 to anyone within 5 yd — unavoidable','Bitter Cold: +2% Rime Slam damage per stack, never falls off'],
  disp:['None needed'],
  tgt:'Chillhowl only',
  burst:'It\'s a race vs Bitter Cold stacks and frozen patches — cooldowns early, pots when tanks are high on stacks.',
  fig:()=>S(340,240,`<rect x="8" y="8" width="324" height="224" rx="14" fill="none" stroke="${C.ln}"/>`+Tx(20,28,'wall',C.mute,10,'start')+B(60,120,'Chillhowl')+Tk(34,120)+Tk(40,150,'OT')+Ring(60,120,80,'20 yd — Smash',C.bad)+Pool(110,60,16,'#9fe7ff',.35)+Tx(110,64,'patch',C.tx,9)+[[180,70],[200,120],[180,170],[240,90],[250,150],[290,120]].map((p,i)=>D(p[0],p[1],i<4?C.rng:C.heal)).join('')+Ar(150,120,190,120)+Tx(250,215,'spread 5 yd · run out on Squall',C.mute,10))},
 
-{n:'Amethrax',sub:'Crystal golem · no adds · 2 tanks · race vs crystals filling the room',
+{n:'Amethrax',nerf:'health −20%, melee −20%, Crystal Breaker −20%, Geode Pulse −25%, Unstable Amethyst −25%, Jagged Wounds 15 s (was 20)',sub:'Crystal golem · no adds · 2 tanks · race vs crystals filling the room',
  note:'Clear the whole room before pulling.',
  asg:['2 tanks: active tank with BACK TO THE OUTER WALL, raid behind the boss','Tank swap after EACH Crystal Breaker — never let both tanks get hit','Healers: big raid healing for Geode Pulse (x2)','Agree a direction to move the boss when an Unstable Amethyst spawns'],
  calls:['Pull: <q>Everyone behind the boss</q>','Geode Pulse: <q>Two pulses — healers</q>','Unstable Amethyst: <q>Big crystal — move away [direction]</q>','Crystal Breaker: <q>Swap</q> … <q>Swap</q> … <q>Swap</q>'],
- dang:['Crystal Breaker x3: 7,810 Physical frontal, knocks the tank across the room, Jagged Wounds stacks (3 can kill a tank)','Geode Pulse x2: raid-wide Arcane — can\'t be outranged','Unstable Amethyst: 625/s to anyone near it','Crystals stay — room shrinks the longer it goes'],
+ dang:['Crystal Breaker x3: ~6,250 Physical frontal, knocks the tank across the room, Jagged Wounds stacks (3 can kill a tank · lasts 15 s)','Geode Pulse x2: raid-wide Arcane — can\'t be outranged','Unstable Amethyst: ~470/s to anyone near it','Crystals stay — room shrinks the longer it goes'],
  disp:['None'],
  tgt:'Amethrax only',
  burst:'From the pull — kill speed is the limit.',
  phases:[['Pulse ×2','#a77bff'],['Unstable crystal','#ff9d3c'],['Breaker ×3 · swap each','#ff6b5b']],
  fig:()=>S(340,240,`<path d="M20 20 A200 200 0 0 0 20 220" fill="none" stroke="${C.ln}" stroke-width="4"/>`+Tx(34,16,'outer wall',C.mute,10,'start')+Tk(42,120)+B(80,120,'Amethrax')+Cone(80,120,180,60,30,'BREAKER')+Tk(110,150,'OT')+[[140,90],[150,130],[140,170],[180,110],[180,150],[210,130]].map((p,i)=>D(p[0],p[1],i<4?C.rng:C.heal)).join('')+`<path d="M270 60l14 -20 14 20 -14 20z" fill="#a77bff"/>`+Ring(284,60,26,'',C.bad)+Tx(284,104,'Unstable — move away',C.bad,9)+[[220,200],[250,180],[300,210]].map(p=>`<path d="M${p[0]-5} ${p[1]}l5-7 5 7-5 7z" fill="#c9a6ff"/>`).join(''))},
 
-{n:'Khalith the Dreadspinner',sub:'Two spiders · tank the big one, kite the small one · kill together',
+{n:'Khalith the Dreadspinner',nerf:'Khalith & Broodweaver health −10%, Khalith slower, Broodweaver melee −30%, Ruinous Blight −15/−25%, Dreadful Pierce −30%',sub:'Two spiders · tank the big one, kite the small one · kill together',
  asg:['1 tank on the big spider','Slows on Khalith ALL fight: Hamstring, Crippling Poison, Earthbind Totem, Frost Shock','Poison cleansers (Druid/Shaman, Poison Cleansing Totem) on Ruinous Blight','Healer shield / tank cooldown plan for every Dreadful Pierce','Someone ready to cut webbed players free'],
  calls:['Pull: <q>Slow her — kite her around the big spider</q>','Webbed: <q>Free [name]</q>','Ruinous Blight: <q>Poison — cleanse</q>','Every ~15 s: <q>Pierce — tank cooldown / shield</q>','Low HP: <q>Even them out, kill together</q>'],
- dang:['Dreadful Pierce on the tank every 15–17 s: up to 9,372 Physical','Ruinous Blight: poison volley on all 10, 2,343 Nature + ticks','Khalith fixates and webs whoever she catches — no slow = the chase falls apart'],
+ dang:['Dreadful Pierce on the tank every 15–17 s: up to ~6,560 Physical','Ruinous Blight: poison volley on all 10, ~1,990 Nature + ticks','Khalith fixates and webs whoever she catches — no slow = the chase falls apart'],
  disp:['Ruinous Blight (Poison) → Druid / Shaman / Poison Cleansing Totem'],
  tgt:'Both spiders together (cleave) — keep their HP even',
  burst:'End of the fight so both die together.',
  fig:()=>S(340,240,B(170,120,'Broodweaver',18)+Tk(170,90)+`<circle cx="170" cy="120" r="70" fill="none" stroke="${C.mel}" stroke-dasharray="4 4"/>`+B(240,120,'Khalith',11)+`<path d="M240 160 A70 70 0 0 1 120 175" fill="none" stroke="${C.mel}" stroke-width="2" marker-end="url(#ar)"/>`+Tx(170,212,'kite her around the big spider',C.mel,10)+D(270,90,C.rng)+Tx(285,78,'fixated',C.bad,9)+[[110,70],[130,160],[200,170],[90,120]].map((p,i)=>D(p[0],p[1],i<3?C.rng:C.heal)).join('')+`<rect x="40" y="185" width="16" height="16" fill="#e8e8e8" opacity=".8"/>`+Tx(48,215,'web',C.tx,9))},
 
-{n:'Elder Tangleclaw',sub:'Furbolg shaman · ~4–6 min · totems · 30% = all four totems',
+{n:'Elder Tangleclaw',nerf:'boss health −10%, melee −20%, totems & bubbles health −20%, Crushing Waters −25%, Chain Lightning −20%',sub:'Furbolg shaman · ~4–6 min · totems · 30% = all four totems',
  asg:['1 tank is enough (2nd tank can DPS totems) — tank picks up Earth elementals','Totem team: 1 DPS on Crushing Waters bubbles on ranged, 1 on Fire/Wind totems','Ranged spread 5 yd for Chain Lightning','Everyone saves cooldowns for 30%'],
  calls:['Totems: <q>Fire first</q> … <q>Wind</q> … <q>Water</q> … <q>Earth</q>','Bubble on a healer/melee: <q>Break [name]\'s bubble NOW</q>','Wind stacks climbing: <q>Tank, cooldown</q>','30%: <q>All four totems — cooldowns, fire then wind</q>'],
- dang:['Fire Totem: Flame Nova on the raid, +20% per pulse — left alive = wipe','Wind Totem: boss attacks faster every melee hit (14+ stacks seen)','Crushing Waters: player can\'t act, 625 Nature every 1.5 s — the bubble OUTLIVES the totem','Totems only take single-target damage — AoE does nothing'],
+ dang:['Fire Totem: Flame Nova on the raid, +20% per pulse — left alive = wipe','Wind Totem: boss attacks faster every melee hit (14+ stacks seen)','Crushing Waters: player can\'t act, ~470 Nature every 1.5 s — the bubble OUTLIVES the totem','Totems only take single-target damage — AoE does nothing'],
  disp:['None — break Crushing Waters bubbles with damage'],
  tgt:'Bubble on healer/melee → Fire → Wind → bubble on ranged → Water → Earth → boss',
  burst:'30% Totemic Resurgence (all 4 totems at once).',
  phases:[['100→30% · 2 totems per cast','#ffcf5a'],['30% · ALL 4 TOTEMS','#ff6b5b'],['back to 2','#ffcf5a']],
  fig:()=>S(340,240,B(170,110,'Tangleclaw')+Tk(170,82)+[[60,50,'FIRE 1','#ff6b5b'],[280,50,'WIND 2','#9fe7ff'],[60,190,'WATER 3','#5bb8ff'],[280,190,'EARTH 4','#b8864b']].map(([x,y,t,c])=>`<rect x="${x-6}" y="${y-14}" width="12" height="28" rx="3" fill="${c}"/>`+Tx(x,y+28,t,c,10)).join('')+[[130,150],[170,165],[210,150],[150,185],[190,185]].map((p,i)=>D(p[0],p[1],i<3?C.rng:C.heal)).join('')+`<circle cx="230" cy="200" r="11" fill="#5bb8ff" opacity=".35"/>`+Tx(230,224,'bubble',C.tank,9))},
 
-{n:'Well of Sorrow',sub:'4:00 ENRAGE · damage race · Vaelastrasz-style buff · 1 tank',
- note:'Enrage at 4:00 (+150% attack speed) = wipe. Boss must be nearly dead by then.',
+{n:'Well of Sorrow',nerf:'enrage +60 s (now 5:00), Tears health −10%, Merciless Flood −25%, Power Overwhelming −25%',sub:'5:00 ENRAGE · damage race · Vaelastrasz-style buff · 1 tank',
+ note:'Enrage at 5:00 (+150% attack speed) = wipe. Boss must be nearly dead by then.',
  asg:['1 tank only (2nd tank plays DPS) — tank NEVER leaves melee (Violent Swell)','Tank picks up each set of 3 Corrupted Tears at once','Raid spread 8+ yd, everyone in melee range of the boss','Frost resistance helps; health pots for the tank after Hydraulic Press'],
  calls:['Pull: <q>Spread 8 yards, stay in melee</q>','Power Overwhelming: <q>[names] have it — pump, hold it as long as you can</q>','Tears: <q>Kill tears — not on top of each other</q>','Healers struggling: <q>[name] clear in a puddle</q>','Under 30%: <q>Stop clearing — burn</q>'],
  dang:['Power Overwhelming (3 players): free spells + 3% haste per stack, but the DoT pulses to everyone within 8 yd','Merciless Flood: raid-wide Frost — top everyone first','Hydraulic Press: big Frost hit on the tank, can line up with 3 adds hitting','Violent Swell: nobody in melee = huge raid damage every 0.25 s'],
  disp:['Not dispellable — stand in a green Tear puddle to reset stacks to 0'],
  tgt:'Corrupted Tears (cleave from the boss) → Well',
  burst:'Whole fight. A healer with Power Overwhelming = spam big heals.',
- phases:[['0:00–4:00 · burn','#a77bff'],['<30% stop clearing','#ff6b5b'],['4:00 ENRAGE','#5a0f0a']],
+ phases:[['0:00–5:00 · burn','#a77bff'],['<30% stop clearing','#ff6b5b'],['5:00 ENRAGE','#5a0f0a']],
  fig:()=>S(340,240,`<circle cx="170" cy="100" r="28" fill="#1f5c86"/>`+Tx(170,104,'WELL',C.tx,11)+Tk(170,140)+Ring(170,100,70,'melee range',C.ok)+[[110,70],[230,70],[120,150],[220,150],[170,40]].map((p,i)=>D(p[0],p[1],i<4?C.rng:C.heal)).join('')+Ring(110,70,16,'',C.bad,'3 3')+Tx(110,48,'8 yd',C.bad,9)+Ad(70,190,'Tear')+Ad(100,205,'')+Ad(130,195,'')+Pool(270,195,14,'#3fd16a',.55)+Tx(270,221,'puddle = reset',C.ok,9))},
 
-{n:'Locked wing',sub:'Vord\'anaar Prison · needs the Brooch of the Wardens',
+{n:'Locked wing',nerf:'Del\'lynar health −20%, Runic Tempest & Arcane Orb −33%; Ravus & Darlissa health −40%; Sonya health −20%, Deepening Shadows −50%',sub:'Vord\'anaar Prison · needs the Brooch of the Wardens',
  note:'No strategy guides exist yet for the locked bosses. Only Del\'lynar\'s abilities are known.',
  asg:['Loot one Corrupted Shard from each of the 5 open bosses','Combine them into the Corrupted Gemstone → hand in to Thera Duskwhisper at the Winterspring entrance','Reach Honored with The Watchers, buy the Intricate Filigree from their quartermaster','Filigree + gemstone = Brooch of the Wardens → opens the door'],
  calls:['Del\'lynar — Runic Tempest: <q>[name] marked — away from everyone</q>','Arcane Orb: <q>Orb coming — soak it, nobody twice</q>','Inexorable Advance: <q>Images — move, stay out of the purple</q>','Time Stop: 12 s raid stun — healers top up before'],
@@ -150,6 +151,7 @@ const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 function show(i){
  cur=(i+bosses.length)%bosses.length;const b=bosses[cur];
  view.innerHTML=`<div class="hd"><span class="n">${cur+1}</span><h2>${b.n}</h2><span class="meta">${b.sub}</span></div>
+ ${b.nerf?`<div class="nerf">✔ Dec 16 nerfs: ${b.nerf}</div>`:''}
  ${b.note?`<div class="note">⚠ ${b.note}</div>`:''}
  <div class="grid"><div>
   <div class="box asg"><h3>ASSIGN BEFORE THE PULL</h3>${li(b.asg)}</div>
