@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barrow Deeps – Raid Leader cheat sheet</title>
+<meta name="claude:search" content="Raid leader cheat sheet for the Barrow Deeps 10-man raid in WoW Forever, in Winterspring-entrance order: Chillhowl, Elder Tangleclaw, Amethrax, Well of Sorrow, Khalith the Dreadspinner, plus how to open the locked wing. Assignments, voice calls, wipe risks, kill order, cooldowns and diagrams per boss.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#110c0a;--p:#1c1512;--line:#3a2c24;--ink:#f3ece6;--mute:#b8a99c;--sh:#ffb547;--warn:#ff6b5b;--ok:#6ee7a8;--gold:#ffcf5a;--call:#5bb8ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.05}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{position:sticky;top:0;z-index:5;background:#160f0c;border-bottom:1px solid var(--line);padding:8px 14px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font-size:18px;color:var(--sh)}
+.top small{color:var(--mute)}
+nav{display:flex;gap:6px;overflow-x:auto;padding-top:8px}
+nav button{flex:none;background:var(--p);color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:600 13px Inter,sans-serif;cursor:pointer;min-height:36px}
+nav button b{color:var(--gold);margin-right:5px}
+nav button[aria-current=true]{background:var(--sh);color:#160f0c;border-color:var(--sh)}
+nav button[aria-current=true] b{color:#160f0c}
+nav button:focus-visible,.pn button:focus-visible{outline:2px solid var(--call)}
+main{max-width:1500px;margin:0 auto;padding:14px}
+.hd{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.hd h2{font-size:clamp(30px,4vw,48px)}
+.hd .n{font:800 clamp(30px,4vw,48px) Cinzel,serif;color:var(--sh)}
+.meta{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--p);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.box h3{margin:0 0 6px;font-size:14px;color:var(--mute);font-weight:800;letter-spacing:.02em}
+.box ul{margin:0;padding-left:18px}.box li{margin:3px 0}
+.asg{border-color:var(--sh);background:#2a1d10}.asg h3{color:var(--sh)}
+.calls{border-color:var(--call);background:#0f1c28}.calls h3{color:var(--call)}
+.calls li{font-size:17px;font-weight:600}
+.calls q{color:var(--gold);quotes:"“" "”"}
+.dang{border-color:#5a2420}.dang h3{color:var(--warn)}
+.disp h3{color:var(--ok)}
+.burst h3{color:var(--gold)}
+.note{background:#2a1f05;border:1px solid var(--gold);color:var(--gold);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-weight:600}
+.fig{background:#140e0b;border:1px solid var(--line);border-radius:12px;padding:8px}
+.fig svg{width:100%;height:auto;display:block}
+.ph{display:flex;border-radius:8px;overflow:hidden;margin:10px 0 0;font-size:12px;font-weight:700}
+.ph div{padding:7px 6px;color:#160f0c;text-align:center;overflow:hidden}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:4px}
+.pn button{background:var(--p);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font:600 14px Inter;cursor:pointer;min-height:44px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.cls{font-size:13px;color:var(--mute);border-top:1px dashed var(--line);margin-top:14px;padding-top:10px}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><h1>Barrow Deeps · Raid Leader</h1><small>Winterspring entrance order · ← / → or 1–6 to switch · sources: Method, Warcraft Tavern, Frostyboost, Icy Veins (Dec 2026)</small></div>
+ <nav id="nav"></nav>
+</header>
+<main>
+ <div id="view"><p>Loading…</p></div>
+ <div class="pn"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+ <div class="cls"><b style="color:var(--call)">Blue “calls”</b> are lines to say on voice when the trigger happens. Before every pull: confirm tanks, name the healer on dispels, mark skull, and remind the raid of the ONE thing that wipes us on this boss.</div>
+</main>
+<script>
+{
+const C={mute:'#b8a99c',boss:'#ff6b5b',tank:'#5bb8ff',mel:'#ffcf5a',rng:'#a77bff',heal:'#6ee7a8',add:'#ff9d3c',bad:'#ff6b5b',ln:'#6b5646',tx:'#f3ece6'};
+const S=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}" font-family="Inter,sans-serif" font-size="11"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${C.tx}"/></marker><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${C.bad}"/></marker></defs>${b}</svg>`;
+const B=(x,y,t,r=16)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${C.boss}"/><text x="${x}" y="${y+r+13}" text-anchor="middle" fill="${C.tx}" font-weight="700">${t}</text>`;
+const D=(x,y,c,t='')=>`<circle cx="${x}" cy="${y}" r="6" fill="${c}"/>${t?`<text x="${x}" y="${y-9}" text-anchor="middle" fill="${c}" font-size="10" font-weight="700">${t}</text>`:''}`;
+const Tk=(x,y,t='MT')=>D(x,y,C.tank,t);
+const Me=(pts)=>pts.map(p=>D(p[0],p[1],C.mel)).join('');
+const Rg=(pts)=>pts.map(p=>D(p[0],p[1],C.rng)).join('');
+const Hl=(pts)=>pts.map(p=>D(p[0],p[1],C.heal)).join('');
+const Ad=(x,y,t)=>`<rect x="${x-7}" y="${y-7}" width="14" height="14" rx="3" fill="${C.add}"/>${t?`<text x="${x}" y="${y+20}" text-anchor="middle" fill="${C.add}" font-size="10" font-weight="700">${t}</text>`:''}`;
+const Cone=(x,y,ang,len,spread,t)=>{const a=ang*Math.PI/180,s=spread*Math.PI/180;const p1=[x+len*Math.cos(a-s),y+len*Math.sin(a-s)],p2=[x+len*Math.cos(a+s),y+len*Math.sin(a+s)];const tx=[x+len*.7*Math.cos(a),y+len*.7*Math.sin(a)];return `<path d="M${x} ${y}L${p1}L${p2}Z" fill="${C.bad}" opacity=".22"/><text x="${tx[0]}" y="${tx[1]}" text-anchor="middle" fill="${C.bad}" font-weight="800" font-size="10">${t}</text>`};
+const Ring=(x,y,r,t,c=C.ln,dash='5 5')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${c}" stroke-dasharray="${dash}"/>${t?`<text x="${x}" y="${y-r-4}" text-anchor="middle" fill="${c}" font-size="10">${t}</text>`:''}`;
+const Ar=(x1,y1,x2,y2,red)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${red?C.bad:C.tx}" stroke-width="1.6" marker-end="url(#${red?'arr':'ar'})"/>`;
+const Tx=(x,y,t,c=C.tx,sz=11,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="${c}" font-size="${sz}" font-weight="700">${t}</text>`;
+const Pool=(x,y,r,c='#7d3cff',o=.35)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity="${o}"/>`;
+const You=()=>'';
+
+const bosses=[
+{n:'Chillhowl',sub:'First boss from Winterspring · ~3–5 min · one phase · 2 tanks, 2 healers, 6 DPS',
+ asg:['2 tanks: swap on Bitter Cold stacks (~10), Shield Wall / Last Stand saved for high stacks','Tank him against a WALL at the room edge so frozen patches don\'t fill the middle','Healers: spot-heal each Rime Slam, top the raid before Stalagmites','Everyone 5+ yd apart the whole fight'],
+ calls:['Pull: <q>Spread 5 yards</q>','Snowlder Toss: <q>[name] side-step</q> (he turns to face the target first)','Blizzard / Frigid Squall: <q>Run AWAY — 20 yards out when the pull ends</q>','After Furious Smash: <q>Tank, drag him off the frozen patch</q>','~10 stacks: <q>Tank swap</q>'],
+ dang:['Furious Smash after the 10 s Squall pull: massive damage within 20 yd + frozen patch (1,250 every 2 s)','Snowlder Toss: 2,968 Frost + knockback within 5 yd','Stalagmite Upheaval: 2 random players, 1,562 to anyone within 5 yd — unavoidable','Bitter Cold: +2% Rime Slam damage per stack, never falls off'],
+ disp:['None needed'],
+ tgt:'Chillhowl only',
+ burst:'It\'s a race vs Bitter Cold stacks and frozen patches — cooldowns early, pots when tanks are high on stacks.',
+ fig:()=>S(340,240,`<rect x="8" y="8" width="324" height="224" rx="14" fill="none" stroke="${C.ln}"/>`+Tx(20,28,'wall',C.mute,10,'start')+B(60,120,'Chillhowl')+Tk(34,120)+Tk(40,150,'OT')+Ring(60,120,80,'20 yd — Smash',C.bad)+Pool(110,60,16,'#9fe7ff',.35)+Tx(110,64,'patch',C.tx,9)+[[180,70],[200,120],[180,170],[240,90],[250,150],[290,120]].map((p,i)=>D(p[0],p[1],i<4?C.rng:C.heal)).join('')+Ar(150,120,190,120)+Tx(250,215,'spread 5 yd · run out on Squall',C.mute,10))},
+
+{n:'Elder Tangleclaw',sub:'Furbolg shaman · ~4–6 min · totems · 30% = all four totems',
+ asg:['1 tank is enough (2nd tank can DPS totems) — tank picks up Earth elementals','Totem team: 1 DPS on Crushing Waters bubbles on ranged, 1 on Fire/Wind totems','Ranged spread 5 yd for Chain Lightning','Everyone saves cooldowns for 30%'],
+ calls:['Totems: <q>Fire first</q> … <q>Wind</q> … <q>Water</q> … <q>Earth</q>','Bubble on a healer/melee: <q>Break [name]\'s bubble NOW</q>','Wind stacks climbing: <q>Tank, cooldown</q>','30%: <q>All four totems — cooldowns, fire then wind</q>'],
+ dang:['Fire Totem: Flame Nova on the raid, +20% per pulse — left alive = wipe','Wind Totem: boss attacks faster every melee hit (14+ stacks seen)','Crushing Waters: player can\'t act, 625 Nature every 1.5 s — the bubble OUTLIVES the totem','Totems only take single-target damage — AoE does nothing'],
+ disp:['None — break Crushing Waters bubbles with damage'],
+ tgt:'Bubble on healer/melee → Fire → Wind → bubble on ranged → Water → Earth → boss',
+ burst:'30% Totemic Resurgence (all 4 totems at once).',
+ phases:[['100→30% · 2 totems per cast','#ffcf5a'],['30% · ALL 4 TOTEMS','#ff6b5b'],['back to 2','#ffcf5a']],
+ fig:()=>S(340,240,B(170,110,'Tangleclaw')+Tk(170,82)+[[60,50,'FIRE 1','#ff6b5b'],[280,50,'WIND 2','#9fe7ff'],[60,190,'WATER 3','#5bb8ff'],[280,190,'EARTH 4','#b8864b']].map(([x,y,t,c])=>`<rect x="${x-6}" y="${y-14}" width="12" height="28" rx="3" fill="${c}"/>`+Tx(x,y+28,t,c,10)).join('')+[[130,150],[170,165],[210,150],[150,185],[190,185]].map((p,i)=>D(p[0],p[1],i<3?C.rng:C.heal)).join('')+`<circle cx="230" cy="200" r="11" fill="#5bb8ff" opacity=".35"/>`+Tx(230,224,'bubble',C.tank,9))},
+
+{n:'Amethrax',sub:'Crystal golem · no adds · 2 tanks · race vs crystals filling the room',
+ note:'Clear the whole room before pulling.',
+ asg:['2 tanks: active tank with BACK TO THE OUTER WALL, raid behind the boss','Tank swap after EACH Crystal Breaker — never let both tanks get hit','Healers: big raid healing for Geode Pulse (x2)','Agree a direction to move the boss when an Unstable Amethyst spawns'],
+ calls:['Pull: <q>Everyone behind the boss</q>','Geode Pulse: <q>Two pulses — healers</q>','Unstable Amethyst: <q>Big crystal — move away [direction]</q>','Crystal Breaker: <q>Swap</q> … <q>Swap</q> … <q>Swap</q>'],
+ dang:['Crystal Breaker x3: 7,810 Physical frontal, knocks the tank across the room, Jagged Wounds stacks (3 can kill a tank)','Geode Pulse x2: raid-wide Arcane — can\'t be outranged','Unstable Amethyst: 625/s to anyone near it','Crystals stay — room shrinks the longer it goes'],
+ disp:['None'],
+ tgt:'Amethrax only',
+ burst:'From the pull — kill speed is the limit.',
+ phases:[['Pulse ×2','#a77bff'],['Unstable crystal','#ff9d3c'],['Breaker ×3 · swap each','#ff6b5b']],
+ fig:()=>S(340,240,`<path d="M20 20 A200 200 0 0 0 20 220" fill="none" stroke="${C.ln}" stroke-width="4"/>`+Tx(34,16,'outer wall',C.mute,10,'start')+Tk(42,120)+B(80,120,'Amethrax')+Cone(80,120,180,60,30,'BREAKER')+Tk(110,150,'OT')+[[140,90],[150,130],[140,170],[180,110],[180,150],[210,130]].map((p,i)=>D(p[0],p[1],i<4?C.rng:C.heal)).join('')+`<path d="M270 60l14 -20 14 20 -14 20z" fill="#a77bff"/>`+Ring(284,60,26,'',C.bad)+Tx(284,104,'Unstable — move away',C.bad,9)+[[220,200],[250,180],[300,210]].map(p=>`<path d="M${p[0]-5} ${p[1]}l5-7 5 7-5 7z" fill="#c9a6ff"/>`).join(''))},
+
+{n:'Well of Sorrow',sub:'4:00 ENRAGE · damage race · Vaelastrasz-style buff · 1 tank',
+ note:'Enrage at 4:00 (+150% attack speed) = wipe. Boss must be nearly dead by then.',
+ asg:['1 tank only (2nd tank plays DPS) — tank NEVER leaves melee (Violent Swell)','Tank picks up each set of 3 Corrupted Tears at once','Raid spread 8+ yd, everyone in melee range of the boss','Frost resistance helps; health pots for the tank after Hydraulic Press'],
+ calls:['Pull: <q>Spread 8 yards, stay in melee</q>','Power Overwhelming: <q>[names] have it — pump, hold it as long as you can</q>','Tears: <q>Kill tears — not on top of each other</q>','Healers struggling: <q>[name] clear in a puddle</q>','Under 30%: <q>Stop clearing — burn</q>'],
+ dang:['Power Overwhelming (3 players): free spells + 3% haste per stack, but the DoT pulses to everyone within 8 yd','Merciless Flood: raid-wide Frost — top everyone first','Hydraulic Press: big Frost hit on the tank, can line up with 3 adds hitting','Violent Swell: nobody in melee = huge raid damage every 0.25 s'],
+ disp:['Not dispellable — stand in a green Tear puddle to reset stacks to 0'],
+ tgt:'Corrupted Tears (cleave from the boss) → Well',
+ burst:'Whole fight. A healer with Power Overwhelming = spam big heals.',
+ phases:[['0:00–4:00 · burn','#a77bff'],['<30% stop clearing','#ff6b5b'],['4:00 ENRAGE','#5a0f0a']],
+ fig:()=>S(340,240,`<circle cx="170" cy="100" r="28" fill="#1f5c86"/>`+Tx(170,104,'WELL',C.tx,11)+Tk(170,140)+Ring(170,100,70,'melee range',C.ok)+[[110,70],[230,70],[120,150],[220,150],[170,40]].map((p,i)=>D(p[0],p[1],i<4?C.rng:C.heal)).join('')+Ring(110,70,16,'',C.bad,'3 3')+Tx(110,48,'8 yd',C.bad,9)+Ad(70,190,'Tear')+Ad(100,205,'')+Ad(130,195,'')+Pool(270,195,14,'#3fd16a',.55)+Tx(270,221,'puddle = reset',C.ok,9))},
+
+{n:'Khalith the Dreadspinner',sub:'Two spiders · tank the big one, kite the small one · kill together',
+ asg:['1 tank on the big spider','Slows on Khalith ALL fight: Hamstring, Crippling Poison, Earthbind Totem, Frost Shock','Poison cleansers (Druid/Shaman, Poison Cleansing Totem) on Ruinous Blight','Healer shield / tank cooldown plan for every Dreadful Pierce','Someone ready to cut webbed players free'],
+ calls:['Pull: <q>Slow her — kite her around the big spider</q>','Webbed: <q>Free [name]</q>','Ruinous Blight: <q>Poison — cleanse</q>','Every ~15 s: <q>Pierce — tank cooldown / shield</q>','Low HP: <q>Even them out, kill together</q>'],
+ dang:['Dreadful Pierce on the tank every 15–17 s: up to 9,372 Physical','Ruinous Blight: poison volley on all 10, 2,343 Nature + ticks','Khalith fixates and webs whoever she catches — no slow = the chase falls apart'],
+ disp:['Ruinous Blight (Poison) → Druid / Shaman / Poison Cleansing Totem'],
+ tgt:'Both spiders together (cleave) — keep their HP even',
+ burst:'End of the fight so both die together.',
+ fig:()=>S(340,240,B(170,120,'Broodweaver',18)+Tk(170,90)+`<circle cx="170" cy="120" r="70" fill="none" stroke="${C.mel}" stroke-dasharray="4 4"/>`+B(240,120,'Khalith',11)+`<path d="M240 160 A70 70 0 0 1 120 175" fill="none" stroke="${C.mel}" stroke-width="2" marker-end="url(#ar)"/>`+Tx(170,212,'kite her around the big spider',C.mel,10)+D(270,90,C.rng)+Tx(285,78,'fixated',C.bad,9)+[[110,70],[130,160],[200,170],[90,120]].map((p,i)=>D(p[0],p[1],i<3?C.rng:C.heal)).join('')+`<rect x="40" y="185" width="16" height="16" fill="#e8e8e8" opacity=".8"/>`+Tx(48,215,'web',C.tx,9))},
+
+{n:'Locked wing',sub:'Vord\'anaar Prison · needs the Brooch of the Wardens',
+ note:'No strategy guides exist yet for the locked bosses. Only Del\'lynar\'s abilities are known.',
+ asg:['Loot one Corrupted Shard from each of the 5 open bosses','Combine them into the Corrupted Gemstone → hand in to Thera Duskwhisper at the Winterspring entrance','Reach Honored with The Watchers, buy the Intricate Filigree from their quartermaster','Filigree + gemstone = Brooch of the Wardens → opens the door'],
+ calls:['Del\'lynar — Runic Tempest: <q>[name] marked — away from everyone</q>','Arcane Orb: <q>Orb coming — soak it, nobody twice</q>','Inexorable Advance: <q>Images — move, stay out of the purple</q>','Time Stop: 12 s raid stun — healers top up before'],
+ dang:['Arcane Orb: 4 charges, homes on his target; each hit = 500% Arcane Vulnerability for 30 s','Runic Tempest: Arcane damage to everyone within 5 yd of the marked player for 12 s','Overflowing Mana: arcane zones every 0.5 s for 6 s','Time Stop: whole raid stunned 12 s'],
+ disp:['Unknown yet'],
+ tgt:'Del\'lynar Songwood → Ravus and Darlissa → Sonya Darkhallow (→ Umbrinoth)',
+ burst:'Unknown yet — update after first pulls.',
+ fig:()=>S(340,240,[['Chillhowl','#9fe7ff'],['Tangleclaw','#ffcf5a'],['Amethrax','#a77bff'],['Well','#5bb8ff'],['Khalith','#6ee7a8']].map(([t,c],i)=>`<path d="M${40+i*60-9} 60l9-12 9 12-9 12z" fill="${c}"/>`+Tx(40+i*60,92,t,c,9)).join('')+Ar(170,105,170,135)+`<rect x="110" y="140" width="120" height="40" rx="8" fill="none" stroke="${C.mel}" stroke-width="2"/>`+Tx(170,158,'Brooch of the',C.mel,10)+Tx(170,172,'Wardens',C.mel,10)+Tx(170,30,'5 shards → gemstone + Honored Filigree',C.tx,10)+Tx(170,210,'opens Vord\'anaar Prison',C.mute,10))}
+];
+
+const nav=document.getElementById('nav'),view=document.getElementById('view');
+const keys=['1','2','3','4','5','6','7','8','9','0','-','=','Backspace'];
+nav.innerHTML=bosses.map((b,i)=>`<button data-i="${i}"><b>${i+1}</b>${b.n.replace('the ','')}</button>`).join('');
+let cur=0;
+const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+function show(i){
+ cur=(i+bosses.length)%bosses.length;const b=bosses[cur];
+ view.innerHTML=`<div class="hd"><span class="n">${cur+1}</span><h2>${b.n}</h2><span class="meta">${b.sub}</span></div>
+ ${b.note?`<div class="note">⚠ ${b.note}</div>`:''}
+ <div class="grid"><div>
+  <div class="box asg"><h3>ASSIGN BEFORE THE PULL</h3>${li(b.asg)}</div>
+  <div class="box calls"><h3>CALLS TO MAKE</h3>${li(b.calls)}</div>
+  <div class="box dang"><h3>WIPE RISKS</h3>${li(b.dang)}</div>
+ </div><div>
+  <div class="fig">${b.fig()}<div class="legend"><span><i style="background:${C.boss}"></i>boss</span><span><i style="background:${C.tank}"></i>tank</span><span><i style="background:${C.mel}"></i>melee</span><span><i style="background:${C.rng}"></i>ranged</span><span><i style="background:${C.heal}"></i>healer</span><span><i style="background:${C.add};border-radius:2px"></i>add</span></div>
+  ${b.phases?`<div class="ph">${b.phases.map(p=>`<div style="flex:1;background:${p[1]}">${p[0]}</div>`).join('')}</div>`:''}</div>
+  <div class="box" style="margin-top:12px"><h3>KILL ORDER</h3><div style="font-size:17px;font-weight:700">${b.tgt}</div></div>
+  <div class="box burst"><h3>COOLDOWNS / POTS</h3><div style="font-size:17px;font-weight:700">${b.burst}</div></div>
+  <div class="box disp"><h3>DISPEL ASSIGNMENTS</h3>${li(b.disp)}</div>
+ </div></div>`;
+ nav.querySelectorAll('button').forEach((x,j)=>{x.setAttribute('aria-current',j===cur);if(j===cur)x.scrollIntoView({block:'nearest',inline:'nearest'})});
+ if(location.hash!=='#b'+(cur+1))history.replaceState(null,'','#b'+(cur+1));
+}
+nav.addEventListener('click',e=>{const t=e.target.closest('button');if(t)show(+t.dataset.i)});
+document.getElementById('prev').onclick=()=>show(cur-1);
+document.getElementById('next').onclick=()=>show(cur+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);else if(e.key==='ArrowLeft')show(cur-1);else{const k=keys.indexOf(e.key);if(k>=0)show(k)}});
+const h=/^#b(\d+)$/.exec(location.hash);show(h?+h[1]-1:0);
+addEventListener('hashchange',()=>{const m=/^#b(\d+)$/.exec(location.hash);if(m&&+m[1]-1!==cur)show(+m[1]-1)});
+}
+</script>
+</body>
+</html>
