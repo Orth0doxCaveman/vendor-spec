@@ -55,7 +55,7 @@ main{max-width:1500px;margin:0 auto;padding:14px}
 </head>
 <body>
 <header>
- <div class="top"><h1>Barrow Deeps · Raid Leader</h1><small>Our kill order (Winterspring) · ← / → or 1–6 to switch · sources: Method, Warcraft Tavern, Frostyboost, Icy Veins (Dec 2026)</small></div>
+ <div class="top"><h1>Barrow Deeps · Raid Leader</h1><small>Our kill order (Winterspring) · ← / → or 1–8 to switch · sources: Method, Umbral Market, Kami Labs, Warcraft Tavern, Icy Veins (Dec 2026)</small></div>
  <nav id="nav"></nav>
 </header>
 <main>
@@ -132,15 +132,38 @@ const bosses=[
  phases:[['0:00–5:00 · burn','#a77bff'],['<30% stop clearing','#ff6b5b'],['5:00 ENRAGE','#5a0f0a']],
  fig:()=>S(340,240,`<circle cx="170" cy="100" r="28" fill="#1f5c86"/>`+Tx(170,104,'WELL',C.tx,11)+Tk(170,140)+Ring(170,100,70,'melee range',C.ok)+[[110,70],[230,70],[120,150],[220,150],[170,40]].map((p,i)=>D(p[0],p[1],i<4?C.rng:C.heal)).join('')+Ring(110,70,16,'',C.bad,'3 3')+Tx(110,48,'8 yd',C.bad,9)+Ad(70,190,'Tear')+Ad(100,205,'')+Ad(130,195,'')+Pool(270,195,14,'#3fd16a',.55)+Tx(270,221,'puddle = reset',C.ok,9))},
 
-{n:'Locked wing',nerf:'Del\'lynar health −20%, Runic Tempest & Arcane Orb −33%; Ravus & Darlissa health −40%; Sonya health −20%, Deepening Shadows −50%',sub:'Vord\'anaar Prison · needs the Brooch of the Wardens',
- note:'No strategy guides exist yet for the locked bosses. Only Del\'lynar\'s abilities are known.',
- asg:['Loot one Corrupted Shard from each of the 5 open bosses','Combine them into the Corrupted Gemstone → hand in to Thera Duskwhisper at the Winterspring entrance','Reach Honored with The Watchers, buy the Intricate Filigree from their quartermaster','Filigree + gemstone = Brooch of the Wardens → opens the door'],
- calls:['Del\'lynar — Runic Tempest: <q>[name] marked — away from everyone</q>','Arcane Orb: <q>Orb coming — soak it, nobody twice</q>','Inexorable Advance: <q>Images — move, stay out of the purple</q>','Time Stop: 12 s raid stun — healers top up before'],
- dang:['Arcane Orb: 4 charges, homes on his target; each hit = 500% Arcane Vulnerability for 30 s','Runic Tempest: Arcane damage to everyone within 5 yd of the marked player for 12 s','Overflowing Mana: arcane zones every 0.5 s for 6 s','Time Stop: whole raid stunned 12 s'],
- disp:['Unknown yet'],
- tgt:'Del\'lynar Songwood → Ravus and Darlissa → Sonya Darkhallow (→ Umbrinoth)',
- burst:'Unknown yet — update after first pulls.',
- fig:()=>S(340,240,[['Chillhowl','#9fe7ff'],['Amethrax','#a77bff'],['Khalith','#6ee7a8'],['Tangleclaw','#ffcf5a'],['Well','#5bb8ff']].map(([t,c],i)=>`<path d="M${40+i*60-9} 60l9-12 9 12-9 12z" fill="${c}"/>`+Tx(40+i*60,92,t,c,9)).join('')+Ar(170,105,170,135)+`<rect x="110" y="140" width="120" height="40" rx="8" fill="none" stroke="${C.mel}" stroke-width="2"/>`+Tx(170,158,'Brooch of the',C.mel,10)+Tx(170,172,'Wardens',C.mel,10)+Tx(170,30,'5 shards → gemstone + Honored Filigree',C.tx,10)+Tx(170,210,'opens Vord\'anaar Prison',C.mute,10))}
+{n:'Del\'lynar Songwood',nerf:'health −20%, melee −20%, Runic Tempest −33% and starts 1.5 s later, Arcane Orb impact −33%, longer wait before Inexorable Advance',sub:'Behind the door · arcane caster + 4 images · 1–2 tanks, 2 healers',
+ note:'The fight is the Arcane Orb. Every orb must be soaked by 3–4 players, two groups taking turns. Win at about 10%: Time Stop, then he leaves through a portal.',
+ asg:['Soak group 1 (3–4 names) and soak group 2 (3–4 names) — they alternate every orb','Tank(s): 2 tanks = swap on each orb; 1 tank = a defensive every 2 orbs','Runic Tempest target: run out alone, healer sends a cooldown','Melee on one side, ranged on the other, everyone near the middle before each Advance'],
+ calls:['Orb cast: <q>Orb — group [1/2] in the line</q>','Never the same group twice: <q>Group [1] has vulnerability, group [2] soak</q>','<q>[name] rune — out alone</q>','After 2nd orb: <q>Advance — middle, then run to the opposite wall</q>','~12%: <q>Time Stop soon — top everyone</q>'],
+ dang:['Unsoaked orb: hits the whole raid once per charge left (up to 4×). #1 wipe','Arcane Vulnerability: orb deals +500% to anyone it touched in the last 30 s — never soak twice in a row','Inexorable Advance: ~2,800 Arcane to anyone within 10 yd of him or an image, leaves mana pools (~620 per 0.5 s)','Arcane Cascade: the 4 invulnerable images hit anyone within 8 yd','Runic Tempest: ~250 Arcane per tick to everyone within 5 yd for 12 s','Time Stop (<10%): whole raid stunned 12 s'],
+ disp:['Nothing worth dispelling known yet'],
+ tgt:'Del\'lynar only — images are invulnerable, ignore them',
+ burst:'Pull. Soakers use personal defensives on their orb; healers save cooldowns for Advance + orb overlap.',
+ phases:[['Cascade → Orb → Orb → Advance (~every 60 s)','#5bb8ff'],['<10% Time Stop → he leaves = kill','#6ee7a8']],
+ fig:()=>S(340,240,B(80,120,'Del\'lynar')+[[50,60],[110,60],[50,180],[110,180]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="none" stroke="#a77bff" stroke-width="2"/>`).join('')+Tx(80,40,'images (ignore)','#a77bff',9)+`<circle cx="170" cy="120" r="7" fill="#c9a6ff"/>`+Ar(180,120,290,120)+Me([[205,110],[225,130],[245,110]])+Tx(225,95,'soak group',C.mel,10)+Tk(295,120,'MT')+Tx(170,145,'orb','#c9a6ff',9)+D(290,205,C.rng,'rune')+Ring(290,205,22,'',C.bad,'3 3')+Tx(225,225,'out alone 5 yd',C.bad,9))},
+
+{n:'Ravus and Darlissa',nerf:'health −40%, melee −40%, Ravish −35%, Passion Nova −20%, Out With a Bang −30%, charmed players −25% health',sub:'Behind the door · 2 demons, ONE shared health pool · 2 tanks, 3 healers',
+ note:'Pull both to the back of the room, keep them 30+ yd apart. Stop charmed players before they reach their boss — within 15 yd they die instantly.',
+ asg:['One tank per boss, bosses more than 30 yd apart (Passion Nova reach)','Charm bait: park one player as the farthest from each boss (3rd healer or a warlock) — never a tank or main healer','Charm stoppers per side: Frost Trap / Frost Nova / Hammer of Justice / Kidney Shot / Polymorph, plus Blessing of Freedom','Bomb carriers run to the edge; move the bosses forward as the floor fills'],
+ calls:['<q>Bomb on [name] — to the edge, drop it, come back</q>','<q>Charm on [name] — trap, stun, slow, don\'t let them reach the boss</q>','<q>Damage the charmed player to half to free them — no DoTs</q>','After each pool: <q>Reset — [bait] go farthest again</q>','<q>Nova — healers top</q>'],
+ dang:['Ravish: ~6,000–6,600 Physical on each tank about every 13 s — one-shots anyone else. Tank dead = next Ravish kills a player','Heartbreak: charmed player within 15 yd of the bosses dies instantly','Out With a Bang: every 30 s, 1 player per boss, explodes after 6 s for ~2,000 in 15 yd; leaves a pool (859/s) for the rest of the fight','Passion Nova: ~2,000 Shadow to everyone within 30 yd, each boss about every 20 s','Running out of floor = wipe'],
+ disp:['Charm (Primal Attraction): no dispel — break it by bringing the player to 50% health'],
+ tgt:'Either boss — shared health. Raid stacks on one, the other tank holds the second away',
+ burst:'Pull. Kill takes ~3:30–4:30; Primal Attraction every 40 s from 0:20.',
+ phases:[['Bombs 0:10 then every 30 s','#ff9d3c'],['Charms 0:20 then every 40 s','#ff6b5b']],
+ fig:()=>S(340,240,B(70,70,'Ravus')+B(270,70,'Darlissa')+Tk(70,122,'T1')+Tk(270,122,'T2')+Tx(170,60,'30+ yd apart',C.ok,10)+Ar(130,70,210,70)+Rg([[90,150],[60,160],[110,165]])+Hl([[75,180]])+D(170,215,C.heal,'charm bait')+Ar(165,205,95,135,true)+Tx(240,180,'bombs → edge',C.add,10)+Pool(310,200,14,'#ff5fbf',.5)+Pool(30,210,14,'#ff5fbf',.5))},
+
+{n:'Sonya Darkhallow',nerf:'health −20%, melee −15%, Avatar health −20% (~229k), Avatar melee −25%, Deepening Shadows −50%, Fan of Knives −20/−25%, smaller, +5 s recast',sub:'Final listed boss · Avatar at ~20% · 2 tanks, 2 healers',
+ note:'Save everything for the Avatar at ~20%: Sonya takes 99% less damage until it dies, and it must die within about a minute or the spheres wipe the raid.',
+ asg:['MT on Sonya, OT ready for the Avatar — swap when the Shadow Strike debuff falls off','Tank Sonya away from walls, raid loosely around her; ranged spread for Fan of Knives','Bait ambushes toward a wall so pools land at the edge','Avatar: melee stack on it, all cooldowns + Goblin Sapper Charges, stun chains. Shadow Protection / Concentration Aura'],
+ calls:['Shadow Strike: <q>Swap — taunt [Sonya/Avatar]</q>','<q>Blink — spread, spot heal the knives</q>','Enveloping Shadows: <q>Dark — stack outer ring, move together, then stop</q>','<q>Beam on [name] — break line of sight</q>','~22%: <q>Avatar soon — hold cooldowns</q>','Avatar up: <q>Everything on the Avatar — ignore the spirits</q>'],
+ dang:['Avatar alive after ~1 min: Shadow Spheres ramp to ~19/min at ~750 each = wipe','Shadow Strike: ~1,700 + ~1,100 every 2 s on the tank, −95% armor and knockback (Forceful Kick)','Fan of Knives: after each Blink (~70 s), ~1,700 Physical + bleed to everyone near her','Enveloping Shadows (~0:40, 1:50, 2:50): raid-wide shadow ticks, then 3 ambushes ~3,000 + knockback + pool (469/s)','Mark of the Raven (from ~1:15): effigy beams a player 15 s — hide behind something','Trap of Night: roots the target and neighbours 6 s'],
+ disp:['Nothing worth dispelling known yet'],
+ tgt:'Sonya → Avatar of Vengeance (top priority at ~20%) → Sonya. Never hit the Spirits (invulnerable)',
+ burst:'Avatar of Vengeance (~3:20 on the first kill): every cooldown, potion and sapper. Kill takes ~5:00.',
+ phases:[['100–20% Sonya','#a77bff'],['~20% AVATAR — 1 min','#ff6b5b'],['Sonya again','#6ee7a8']],
+ fig:()=>S(340,240,Ring(170,120,95,'outer ring = stack for dark phase',C.ok)+B(170,120,'Sonya')+Tk(170,85,'MT')+Rg([[100,70],[240,70],[90,170],[250,170]])+Pool(305,40,14,'#7d3cff',.5)+Pool(320,80,12,'#7d3cff',.5)+Tx(300,20,'pools → wall','#a77bff',9)+Ad(60,215,'Avatar')+Tk(85,205,'OT')+Tx(250,225,'Avatar ~20% · 1 min',C.bad,10))}
 ];
 
 const nav=document.getElementById('nav'),view=document.getElementById('view');
